@@ -1,1 +1,57 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+  font-family: 'Press Start 2P', cursive;
+  background-color: theme('colors.slate.950');
+  color: theme('colors.slate.400');
+}
+
+/* Shared Animation Utilities */
+.fill-mode-both {
+  animation-fill-mode: both;
+}
+
+/* --- Star Background Animation --- */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+.star {
+    animation: twinkle infinite ease-in-out;
+}
+
+@keyframes particle-explode {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  20% { opacity: 1; }
+  100% { transform: translate(var(--tx), calc(var(--ty) + 20px)) scale(0); opacity: 0; }
+}
+
+.particle {
+  opacity: 0;
+  animation: particle-explode 1.2s cubic-bezier(0.1, 0.5, 0.2, 1) forwards;
+}
+
+@keyframes bomb-pop {
+  0% { transform: scale(0.5); background-color: #fff; box-shadow: 0 0 15px rgba(255,255,255,0.5); }
+  50% { transform: scale(1.1); background-color: #fca5a5; }
+  100% { transform: scale(1); background-color: #ef4444; }
+}
+
+.animate-bomb-pop {
+  animation: bomb-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes active-explosion {
+  0% { transform: scale(1); background-color: #ef4444; }
+  50% { transform: scale(1.2); background-color: #dc2626; box-shadow: 0 0 20px #dc2626; }
+  100% { transform: scale(1); background-color: #991b1b; }
+}
+
+.animate-active-explosion {
+  animation: active-explosion 0.5s ease-out forwards;
+  z-index: 20;
+}
+
+@import "tailwindcss";
+
